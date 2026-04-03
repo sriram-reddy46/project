@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Diabetes Prediction System</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background-image: url("{{ url_for('static', filename='bg.jpg') }}");
+    background-size: 150%;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin:0;
+    padding:0;
+}
+
+.container{
+    width:420px;
+    margin: 700px;
+    margin-top:200px;
+    background:rgba(255,255,255,0.9);
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0px 10px 25px rgba(0,0,0,0.3);
+    text-align:center;
+}
+
+h2{
+    color:#333;
+    margin-bottom:20px;
+}
+
+input{
+    width:90%;
+    padding:10px;
+    margin:8px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+input:focus{
+    border-color:#667eea;
+    outline:none;
+}
+
+button{
+    width:95%;
+    padding:12px;
+    margin-top:10px;
+    background:#667eea;
+    color:white;
+    font-size:16px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#5563d6;
+}
+
+.result{
+    margin-top:20px;
+    font-size:18px;
+    font-weight:bold;
+    color:#444;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Diabetes Prediction</h2>
+
+<form action="/predict" method="post">
+
+<input type="number" step="any" name="pregnancies" placeholder="Pregnancies (0-10)" required>
+
+<input type="number" step="any" name="glucose" placeholder="Glucose Level (70-140 mg/dL)" required>
+
+<input type="number" step="any" name="bloodpressure" placeholder="Blood Pressure (60-90 mmHg)" required>
+
+<input type="number" step="any" name="skinthickness" placeholder="Skin Thickness (10-50 mm)" required>
+
+<input type="number" step="any" name="insulin" placeholder="Insulin (16-166 µU/mL)" required>
+
+<input type="number" step="any" name="bmi" placeholder="BMI (18.5-24.9)" required>
+
+<input type="number" step="any" name="dpf" placeholder="Diabetes Pedigree Function (0-2.5)" required>
+
+<input type="number" step="any" name="age" placeholder="Age (18-80)" required>
+
+<button type="submit">Predict</button>
+
+</form>
+
+{% if prediction_text %}
+<div class="result">
+Prediction Result: {{ prediction_text }}
+</div>
+{% endif %}
+
+
+</div>
+
+</body>
+
+</html>
